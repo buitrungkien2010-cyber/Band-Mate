@@ -9,6 +9,7 @@ import { shareText, ZALO_WEB } from '../lib/share'
 import { buildTaskMessage } from '../lib/taskMessage'
 import TaskTable from '../components/TaskTable'
 import CommentForm from '../components/CommentForm'
+import { REH_TASK_SELECT, tasksForRehearsal } from '../lib/rehTasks'
 
 // Chi tiet buoi tap: thong tin, bai se tap, link gui Zalo (US-05). Nhan xet: buoc 3.
 export default function RehearsalDetail() {
@@ -24,28 +25,32 @@ export default function RehearsalDetail() {
   const [members, setMembers] = useState([])
   const [allReh, setAllReh] = useState([])
 
+  // Nhan xet gan voi bai (29/11): lay theo bai dang co trong buoi, xem lib/rehTasks.js
   const loadTasks = useCallback(async () => {
+    const ids = new Set(songs.map((v) => v.song_id))
     const { data } = await supabase.from('tasks')
-      .select('*, song_versions(label, song_key, songs(title))')
-      .eq('rehearsal_id', id).neq('status', 'cancelled').order('created_at')
-    setTasks(data || [])
-  }, [id])
+      .select(REH_TASK_SELECT).neq('status', 'cancelled').order('created_at')
+    setTasks(tasksForRehearsal(data, id, ids))
+  }, [id, songs])
+
+  useEffect(() => { if (r) loadTasks() }, [r, loadTasks])
 
   useEffect(() => {
-    loadTasks()
     supabase.from('members').select('id, nickname, is_active').order('nickname').then(({ data }) => setMembers(data || []))
     supabase.from('rehearsals').select('id, starts_at').eq('status', 'scheduled').order('starts_at').then(({ data }) => setAllReh(data || []))
-  }, [loadTasks])
+  }, [])
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('rehearsals').select('*').eq('id', id).maybeSingle()
     if (error || !data) { setMsg(t('reh.not_found')); return }
-    setR(data)
+    let list = []
     if (data.song_version_ids.length) {
-      const { data: vs } = await supabase.from('song_versions').select('id, label, song_key, tempo, songs(title, artist)').in('id', data.song_version_ids)
+      const { data: vs } = await supabase.from('song_versions').select('id, song_id, label, song_key, tempo, songs(title, artist)').in('id', data.song_version_ids)
       const m = Object.fromEntries((vs || []).map((v) => [v.id, v]))
-      setSongs(data.song_version_ids.map((x) => m[x]).filter(Boolean))
-    } else setSongs([])
+      list = data.song_version_ids.map((x) => m[x]).filter(Boolean)
+    }
+    setSongs(list)
+    setR(data)
   }, [id, t])
 
   useEffect(() => { load() }, [load])
@@ -130,7 +135,7 @@ export default function RehearsalDetail() {
         </div>
       )}
       {tasks.length === 0 ? <p className="muted small">{t('task.none')}</p>
-        : <TaskTable tasks={tasks} members={members} rehearsals={allReh} onChange={loadTasks} />}
+        : <TaskTable tasks={tasks} members={members} rehearsals={allReh} onChange={loadTasks} showRehearsal currentRehearsalId={id} />}
     </section>
   )
 }

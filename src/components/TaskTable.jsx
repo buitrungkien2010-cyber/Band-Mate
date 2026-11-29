@@ -13,7 +13,7 @@ const NO_FILTER = { song: '', pos: '', member: '', status: '' }
 
 // Bang nhan xet 7 cot (Kien chot 27/11): Ten bai | Vi tri | Thanh vien | Nhan xet | Trang thai | Thoi han | Ghi chu.
 // Thanh loc + nhom theo truong giong nhau (Kien yeu cau 27/11). Dien thoai: vuot ngang, cot Ten bai co dinh.
-export default function TaskTable({ tasks, members, rehearsals, onChange, defaultGroup = 'song', filters = true, showRehearsal = false }) {
+export default function TaskTable({ tasks, members, rehearsals, onChange, defaultGroup = 'song', filters = true, showRehearsal = false, currentRehearsalId = null }) {
   const { t } = useTranslation()
   const label = (c) => t(`task.col_${c}`)
   const songOf = (k) => (k.song_versions ? versionLabel(k.song_versions) : t('task.general_song'))
@@ -100,7 +100,7 @@ export default function TaskTable({ tasks, members, rehearsals, onChange, defaul
                   <tr key={k.id} className={`st-${k.status}`}>
                     <td className="c-song">
                       {groupBy === 'song' ? <span className="muted small">{songOf(k)}</span> : songOf(k)}
-                      {showRehearsal && k.rehearsals && (
+                      {showRehearsal && k.rehearsals && k.rehearsal_id !== currentRehearsalId && (
                         <Link to={`/rehearsals/${k.rehearsal_id}`} className="reh-link">{t('task.from_reh', { d: fmtShort(k.rehearsals.starts_at) })}</Link>
                       )}
                     </td>

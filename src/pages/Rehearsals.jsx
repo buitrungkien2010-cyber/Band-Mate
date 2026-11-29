@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../supabase'
+import { songIdSet, tasksForRehearsal } from '../lib/rehTasks'
 import { useAuth } from '../auth'
 import { fmtDate, fmtTime, daysUntil } from '../lib/format'
 import RehearsalForm from './RehearsalForm'
@@ -19,9 +20,18 @@ export default function Rehearsals() {
     const { data, error } = await supabase.from('rehearsals').select('*').eq('status', 'scheduled').order('starts_at', { ascending: false })
     if (error) { setErr(error.message); return }
     setList(data)
-    const { data: tk } = await supabase.from('tasks').select('rehearsal_id, status').neq('status', 'cancelled')
+    // So nhan xet moi buoi = dung danh sach o trang buoi tap (nhan xet gan voi bai, 29/11)
+    const vids = [...new Set(data.flatMap((r) => r.song_version_ids))]
+    const [{ data: tk }, { data: vs }] = await Promise.all([
+      supabase.from('tasks').select('rehearsal_id, song_version_id, status, song_versions(song_id)').neq('status', 'cancelled'),
+      vids.length ? supabase.from('song_versions').select('id, song_id').in('id', vids) : Promise.resolve({ data: [] }),
+    ])
+    const v2s = Object.fromEntries((vs || []).map((v) => [v.id, v.song_id]))
     const c = {}
-    for (const x of tk || []) c[x.rehearsal_id] = (c[x.rehearsal_id] || 0) + 1
+    for (const r of data) {
+      const n = tasksForRehearsal(tk, r.id, songIdSet(r.song_version_ids, v2s)).length
+      if (n) c[r.id] = n
+    }
     setCounts(c)
   }, [])
 
