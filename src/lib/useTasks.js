@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 
 // Tai viec + thanh vien + buoi tap dung chung cho Trang chu, man Viec (SCR-02, SCR-04)
-export const TASK_SELECT = '*, song_versions(label, song_key, songs(title)), rehearsals(starts_at)'
+export const TASK_SELECT = '*, song_versions(label, song_key, songs(title)), rehearsals!tasks_rehearsal_id_fkey(starts_at)'
 
 export default function useTasks(build) {
   const [tasks, setTasks] = useState(null)

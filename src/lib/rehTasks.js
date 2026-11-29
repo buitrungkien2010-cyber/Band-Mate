@@ -6,7 +6,7 @@
 // Bo bai khoi buoi -> nhan xet cua bai do an khoi trang buoi tap, van con o man Viec; them bai lai -> hien lai.
 // rehearsal_id giu nghia "ghi o buoi nao" de tinh K2, khong doi.
 
-export const REH_TASK_SELECT = '*, song_versions(song_id, label, song_key, songs(title)), rehearsals(starts_at)'
+export const REH_TASK_SELECT = '*, song_versions(song_id, label, song_key, songs(title)), rehearsals!tasks_rehearsal_id_fkey(starts_at)'
 
 // song_version_ids cua buoi tap -> Set song_id
 export function songIdSet(versionIds, versionToSong) {

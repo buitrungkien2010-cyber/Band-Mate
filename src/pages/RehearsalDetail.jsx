@@ -28,10 +28,11 @@ export default function RehearsalDetail() {
   // Nhan xet gan voi bai (29/11): lay theo bai dang co trong buoi, xem lib/rehTasks.js
   const loadTasks = useCallback(async () => {
     const ids = new Set(songs.map((v) => v.song_id))
-    const { data } = await supabase.from('tasks')
+    const { data, error } = await supabase.from('tasks')
       .select(REH_TASK_SELECT).neq('status', 'cancelled').order('created_at')
+    if (error) { setMsg(t('app.error', { msg: error.message })); return }
     setTasks(tasksForRehearsal(data, id, ids))
-  }, [id, songs])
+  }, [id, songs, t])
 
   useEffect(() => { if (r) loadTasks() }, [r, loadTasks])
 
