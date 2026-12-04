@@ -341,3 +341,7 @@ section.has-selbar { padding-bottom: 120px; }
 .sheet-actions .btn { margin: 0; }
 .sheet-actions .btn-primary { flex: 1; min-width: 160px; }
 @media (min-width: 700px) { .sheet-bg { align-items: center; } .sheet { border-radius: var(--r-lg); } }
+
+/* N11: nhan ban thu */
+.env-banner { position: sticky; top: 0; z-index: 50; background: var(--warn); color: #1A0A02; text-align: center;
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; padding: 6px 12px; }

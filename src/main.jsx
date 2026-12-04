@@ -8,6 +8,9 @@ import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
+    {import.meta.env.VITE_APP_ENV === 'staging' && (
+      <div className="env-banner" role="note">BẢN THỬ · TEST — dữ liệu ở đây không phải dữ liệu thật của band</div>
+    )}
     <BrowserRouter>
       <AuthProvider>
         <App />
