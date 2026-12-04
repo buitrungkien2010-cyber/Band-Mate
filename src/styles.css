@@ -305,3 +305,39 @@ a.song-row:active, a.song-row:hover { border-color: var(--line-2); }
 .parts th { text-align: left; font-weight: 500; color: var(--muted); padding: 6px 10px 6px 0; width: 42%; border-top: 1px solid var(--line); }
 .parts td { padding: 6px 0; border-top: 1px solid var(--line); }
 .ver-note { margin: 10px 0 0; color: var(--ink-2); white-space: pre-wrap; }
+
+/* Nhan bai (SL-05 buoc 2, US-11) */
+.songs-tools { margin: 0 0 12px; }
+.songs-tools .push-right { margin-left: auto; }
+.btn.tool-on { border-color: var(--accent); color: var(--accent); }
+.tag-filter { padding: 12px 14px; }
+.tag-group + .tag-group { margin-top: 12px; }
+.tag-group .card-title { margin: 0; }
+.tag-group .chips.wrap { padding-top: 6px; }
+.tag-hint { margin: 12px 0 0; }
+.song-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); }
+.tag-language { color: var(--info); border-color: rgba(122, 167, 255, .4); }
+.tag-genre { color: var(--ok); border-color: rgba(79, 209, 165, .4); }
+.tag-program { color: var(--accent); border-color: rgba(233, 185, 73, .45); background: var(--accent-soft); }
+.page-head .song-tags { margin-top: 8px; }
+.song-row.as-btn { width: 100%; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.song-row.chosen { border-color: var(--accent); background: var(--accent-soft); }
+.row-check { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--accent); pointer-events: none; margin: 0; }
+section.has-selbar { padding-bottom: 120px; }
+.selbar { position: fixed; left: 0; right: 0; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 25;
+  background: var(--bg-2); border-top: 1px solid var(--line-2); padding: 8px 16px 10px; }
+.selbar-top, .selbar-actions { max-width: 608px; margin: 0 auto; display: flex; align-items: center; gap: 8px; }
+.selbar-top { justify-content: space-between; }
+.selbar-top .linkbtn { min-height: 36px; padding: 6px 0; }
+.selbar-actions .btn { margin: 0; flex: 1; }
+.sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; background: var(--card); border: 1px solid var(--line-2);
+  border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+.sheet h2 { margin: 0; }
+.tag-new { margin-top: 8px; }
+.chip-edit { width: auto; min-width: 90px; max-width: 200px; min-height: 36px; border-radius: 999px; padding: 0 12px; font-size: var(--fs-sm); }
+.sheet-actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+.sheet-actions .btn { margin: 0; }
+.sheet-actions .btn-primary { flex: 1; min-width: 160px; }
+@media (min-width: 700px) { .sheet-bg { align-items: center; } .sheet { border-radius: var(--r-lg); } }

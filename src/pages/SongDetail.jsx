@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../supabase'
+import { KINDS } from '../lib/tags'
 
 // SCR-07 Chi tiet bai (SL-05 buoc 1, US-12): moi version 1 the, nut YouTube / Chord / Lyrics mo tab moi,
 // phan vai tho tu Master file. Kho bai -> bai (1 cham) -> link (2 cham).
@@ -28,10 +29,12 @@ export default function SongDetail() {
 
   useEffect(() => {
     supabase.from('songs')
-      .select('id, title, artist, song_versions(*)')
+      .select('id, title, artist, song_versions(*), song_tags(tags(id, kind, name, sort_order, is_active))')
       .eq('id', id).maybeSingle()
       .then(({ data, error }) => {
         if (error) { setErr(error.message); return }
+        if (data) data.tags = (data.song_tags || []).map((x) => x.tags).filter((tg) => tg && tg.is_active)
+          .sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.sort_order - b.sort_order)
         if (data) data.song_versions = (data.song_versions || []).filter((v) => v.is_active)
           .sort((a, b) => (a.source_no ?? 0) - (b.source_no ?? 0))
         setSong(data)
@@ -49,6 +52,11 @@ export default function SongDetail() {
         <div>
           <h1>{song.title}</h1>
           {song.artist && <p className="muted small">{song.artist}</p>}
+          {song.tags.length > 0 && (
+            <div className="song-tags" aria-label={t('tags.title')}>
+              {song.tags.map((tg) => <span key={tg.id} className={`tag tag-${tg.kind}`} title={t(`tags.kind_${tg.kind}`)}>{tg.name}</span>)}
+            </div>
+          )}
         </div>
       </header>
 
