@@ -39,10 +39,10 @@ begin
   select id, name, created_at, updated_at from jsonb_populate_recordset(null::public.bands, tb -> 'bands')
   on conflict (id) do update set name = excluded.name;
 
-  insert into public.members select * from jsonb_populate_recordset(null::public.members, tb -> 'members')
+  -- Bo lien ket tai khoan dang nhap ngay tu file (tai khoan that khong co o ban thu)
+  insert into public.members select * from jsonb_populate_recordset(null::public.members,
+      (select coalesce(jsonb_agg(e - 'google_user_id' - 'login_user_id'), '[]') from jsonb_array_elements(tb -> 'members') e))
     where coalesce(username, '') not like 'test.%';
-  update public.members set google_user_id = null, login_user_id = null
-    where band_id = v_band and coalesce(username, '') not like 'test.%';
   get diagnostics c = row_count; n := n || jsonb_build_object('members', c);
   update public.members set band_id = v_band where username like 'test.%';
 
