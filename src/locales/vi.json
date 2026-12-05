@@ -127,7 +127,8 @@
     "backup_title": "Sao lưu tự động",
     "backup_hint": "Mỗi Chủ nhật 23:00 app tự sao lưu, giữ 4 bản gần nhất.",
     "no_backup": "Chưa có bản sao lưu nào.",
-    "download": "Tải"
+    "download": "Tải",
+    "json_hint": "File JSON dùng để khôi phục"
   },
   "songs": {
     "search": "Tìm bài, ca sĩ",
@@ -305,5 +306,21 @@
     "apply_remove": "Gỡ {{n}} nhãn",
     "added": "Đã gắn {{tags}} nhãn cho {{songs}} bài.",
     "removed": "Đã gỡ {{tags}} nhãn khỏi {{songs}} bài."
+  },
+  "restore": {
+    "title": "Khôi phục từ file sao lưu (chỉ bản thử)",
+    "hint": "Ở bản thật: Quản trị → Dữ liệu → Sao lưu tự động → tải file JSON. Rồi chọn file đó ở đây. Toàn bộ dữ liệu band trong bản thử sẽ được thay bằng dữ liệu trong file; tài khoản test được giữ.",
+    "choose": "Chọn file .json",
+    "bad_file": "File không phải bản sao lưu Band Mate (.json). Chưa ghi gì.",
+    "warn": "Dữ liệu band hiện có trong bản thử sẽ bị thay thế. Thành viên khôi phục không có tài khoản đăng nhập.",
+    "confirm": "Khôi phục",
+    "done": "Đã khôi phục.",
+    "t_songs": "Bài",
+    "t_song_versions": "Version",
+    "t_members": "Thành viên",
+    "t_rehearsals": "Buổi tập",
+    "t_tasks": "Việc",
+    "t_tags": "Nhãn",
+    "t_song_tags": "Gắn nhãn"
   }
 }

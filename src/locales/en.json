@@ -127,7 +127,8 @@
     "backup_title": "Automatic backup",
     "backup_hint": "Every Sunday 23:00 the app backs up automatically and keeps the 4 latest copies.",
     "no_backup": "No backups yet.",
-    "download": "Download"
+    "download": "Download",
+    "json_hint": "JSON file, used for restore"
   },
   "songs": {
     "search": "Search song, artist",
@@ -305,5 +306,21 @@
     "apply_remove": "Remove {{n}} tags",
     "added": "Added {{tags}} tags to {{songs}} songs.",
     "removed": "Removed {{tags}} tags from {{songs}} songs."
+  },
+  "restore": {
+    "title": "Restore from backup file (test only)",
+    "hint": "On the live app: Admin → Data → Automatic backup → download the JSON file. Then choose it here. All band data in the test app is replaced by the file; test accounts are kept.",
+    "choose": "Choose .json file",
+    "bad_file": "Not a Band Mate backup file (.json). Nothing was written.",
+    "warn": "Band data currently in the test app will be replaced. Restored members have no login.",
+    "confirm": "Restore",
+    "done": "Restored.",
+    "t_songs": "Songs",
+    "t_song_versions": "Versions",
+    "t_members": "Members",
+    "t_rehearsals": "Rehearsals",
+    "t_tasks": "Tasks",
+    "t_tags": "Tags",
+    "t_song_tags": "Song tags"
   }
 }

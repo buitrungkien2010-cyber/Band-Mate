@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '../supabase'
 import { useAuth } from '../auth'
 import AdminTabs from './AdminTabs'
+import RestoreCard from '../components/RestoreCard'
 
 // Bang xuat Excel / sao luu (US-04, N4). Them bang moi o cac lat sau vao day.
-export const EXPORT_TABLES = ['bands', 'members', 'songs', 'song_versions', 'rehearsals', 'tasks', 'audit_log']
+export const EXPORT_TABLES = ['bands', 'members', 'songs', 'song_versions', 'rehearsals', 'tasks', 'tags', 'song_tags', 'audit_log']
+const IS_STAGING = import.meta.env.VITE_APP_ENV === 'staging'
 
 const today = () => new Date().toISOString().slice(0, 10)
 const fmtDate = (d) => new Date(d).toLocaleString('vi-VN', { timeZone: 'Asia/Bangkok', hour12: false })
@@ -35,7 +37,10 @@ export default function AdminData() {
     const { count } = await supabase.from('songs').select('id', { count: 'exact', head: true })
     setSongCount(count ?? 0)
     const { data } = await supabase.storage.from('backups').list(member.band_id, { sortBy: { column: 'name', order: 'desc' } })
-    setBackups((data || []).filter((f) => f.name.endsWith('.xlsx')))
+    // 1 lan sao luu = 1 cap file .xlsx (de doc) + .json (de khoi phuc)
+    const stamps = [...new Set((data || []).map((f) => f.name.replace(/\.(json|xlsx)$/, '')))].sort().reverse()
+    const names = new Set((data || []).map((f) => f.name))
+    setBackups(stamps.map((s) => ({ stamp: s, xlsx: names.has(`${s}.xlsx`), json: names.has(`${s}.json`) })))
   }, [member.band_id])
 
   useEffect(() => { loadInfo() }, [loadInfo])
@@ -164,14 +169,19 @@ export default function AdminData() {
         ) : (
           <ul className="list" style={{ marginTop: 0 }}>
             {backups.map((b) => (
-              <li key={b.name} className="row-between" style={{ borderTop: '1px solid var(--line)', padding: '4px 0' }}>
-                <span className="small">{b.name.replace('.xlsx', '')}</span>
-                <button className="btn btn-sm" onClick={() => downloadBackup(b.name)}>{t('data.download')}</button>
+              <li key={b.stamp} className="row-between" style={{ borderTop: '1px solid var(--line)', padding: '4px 0' }}>
+                <span className="small">{b.stamp}</span>
+                <span className="row" style={{ marginTop: 0 }}>
+                  {b.xlsx && <button className="btn btn-sm" onClick={() => downloadBackup(`${b.stamp}.xlsx`)}>Excel</button>}
+                  {b.json && <button className="btn btn-sm" title={t('data.json_hint')} onClick={() => downloadBackup(`${b.stamp}.json`)}>JSON</button>}
+                </span>
               </li>
             ))}
           </ul>
         )}
       </div>
+
+      {IS_STAGING && <RestoreCard onDone={loadInfo} />}
     </section>
   )
 }
